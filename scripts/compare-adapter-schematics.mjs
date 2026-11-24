@@ -27,12 +27,16 @@ function inspect(file) {
   const canonical = {
     schema_version: schematic.schema_version,
     name: schematic.name,
-    nodes: schematic.nodes.map(({ id: _id, source_location: source, ...node }) => ({
-      ...node,
-      source_location: source
-        ? { ...source, file: source.file.replaceAll('\\', '/') }
-        : null,
-    })),
+    // 1.x nodes carry `source_location`; 2.x nodes carry `attachment_source`
+    // and `definition_source`. Path separators are normalized in all three, and
+    // 1.x output is unchanged so earlier digests stay comparable.
+    nodes: schematic.nodes.map(({ id: _id, source_location: source, ...node }) => {
+      const canonicalNode = { ...node, source_location: normalizeLocation(source) };
+      for (const key of ['attachment_source', 'definition_source']) {
+        if (key in canonicalNode) canonicalNode[key] = normalizeLocation(canonicalNode[key]);
+      }
+      return canonicalNode;
+    }),
     edges: schematic.edges.map(({ from, to, ...edge }) => ({
       ...edge,
       from_node: nodeIndexes.get(from),
@@ -61,3 +65,7 @@ const report = {
 };
 writeFileSync(output, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+
+function normalizeLocation(location) {
+  return location ? { ...location, file: location.file.replaceAll('\\', '/') } : null;
+}
