@@ -62,7 +62,7 @@ try {
     .sort((left, right) => left.name.localeCompare(right.name));
   invariant(packages.length >= 5, 'clone metadata has an incomplete Ranvier package closure');
   for (const pkg of packages) {
-    invariant(pkg.version === '0.51.0-m420.1', `${pkg.name} resolved ${pkg.version}`);
+    invariant(pkg.version === '0.52.0-m426.2', `${pkg.name} resolved ${pkg.version}`);
     invariant(pkg.source.startsWith('sparse+'), `${pkg.name} is not a sparse-registry dependency`);
   }
   const commit = run('git', ['rev-parse', 'HEAD'], clone).stdout;

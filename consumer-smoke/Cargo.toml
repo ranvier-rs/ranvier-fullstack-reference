@@ -7,9 +7,9 @@ publish = false
 
 [dependencies]
 async-trait = "0.1"
-ranvier-core = { version = "=0.51.0-m420.1", registry = "ranvier-m420" }
-ranvier-http = { version = "=0.51.0-m420.1", registry = "ranvier-m420" }
-ranvier-runtime = { version = "=0.51.0-m420.1", registry = "ranvier-m420" }
+ranvier-core = { version = "=0.52.0-m426.2", registry = "ranvier-m426" }
+ranvier-http = { version = "=0.52.0-m426.2", registry = "ranvier-m426" }
+ranvier-runtime = { version = "=0.52.0-m426.2", registry = "ranvier-m426" }
 schemars = { version = "1", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

@@ -1,4 +1,5 @@
 use ranvier_core::prelude::{Bus, Outcome};
+use ranvier_runtime::ExecutionReport;
 use serde::{Deserialize, Serialize};
 
 use crate::domain::{
@@ -89,24 +90,42 @@ pub async fn execute_authorization(
     adapter_step: &str,
 ) -> AuthorizationHttpResponse {
     let fallback_request = request.clone();
-    match authorization_workflow()
+    let operator_fault = |code: &str, message: &str| {
+        AuthorizationHttpResponse::fault(AuthorizationFault {
+            code: code.to_string(),
+            failed_step: adapter_step.to_string(),
+            message: message.to_string(),
+            order_id: fallback_request.order_id.clone(),
+            idempotency_key: fallback_request.idempotency_key.clone(),
+            retryable: false,
+            operator_action_required: true,
+            compensations: Vec::new(),
+        })
+    };
+    // The workflow runs without an Axon trace store, so the report is
+    // `Unpersisted`; the other result-carrying variants are handled the same way.
+    // `Unconfirmed` and `BlockedBeforeEffect` are unreachable without a store;
+    // revisit them (keep the result and cleanup) if a store is configured.
+    let outcome = match authorization_workflow()
         .execute(request, resources, bus)
         .await
     {
+        ExecutionReport::Unpersisted { result, .. }
+        | ExecutionReport::NotRequested { result, .. }
+        | ExecutionReport::Recorded { result, .. } => result,
+        ExecutionReport::Unconfirmed { .. } | ExecutionReport::BlockedBeforeEffect { .. } => {
+            return operator_fault(
+                "execution_persistence_unconfirmed",
+                "domain workflow persistence was not confirmed; reconcile before retry",
+            );
+        }
+    };
+    match outcome {
         Outcome::Next(result) => AuthorizationHttpResponse::success(result),
         Outcome::Fault(fault) => AuthorizationHttpResponse::fault(fault),
-        Outcome::Branch(_, _) | Outcome::Jump(_, _) | Outcome::Emit(_, _) => {
-            AuthorizationHttpResponse::fault(AuthorizationFault {
-                code: "unexpected_domain_control_flow".to_string(),
-                failed_step: adapter_step.to_string(),
-                message: "domain workflow returned unsupported non-terminal control flow"
-                    .to_string(),
-                order_id: fallback_request.order_id,
-                idempotency_key: fallback_request.idempotency_key,
-                retryable: false,
-                operator_action_required: true,
-                compensations: Vec::new(),
-            })
-        }
+        Outcome::Branch(_, _) | Outcome::Jump(_, _) | Outcome::Emit(_, _) => operator_fault(
+            "unexpected_domain_control_flow",
+            "domain workflow returned unsupported non-terminal control flow",
+        ),
     }
 }

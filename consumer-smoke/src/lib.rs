@@ -50,11 +50,12 @@ pub fn ping_axon() -> Axon<PingRequest, PingResponse, String, ()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use ranvier_runtime::ExecutionReport;
 
     #[tokio::test]
     async fn executes_candidate_dependency() {
         let mut bus = Bus::new();
-        let outcome = ping_axon()
+        let report = ping_axon()
             .execute(
                 PingRequest {
                     value: "candidate".to_string(),
@@ -63,6 +64,11 @@ mod tests {
                 &mut bus,
             )
             .await;
+        // Without a configured trace store the outcome arrives as `Unpersisted`.
+        let outcome = match report {
+            ExecutionReport::Unpersisted { result, .. } => result,
+            other => panic!("unexpected execution report: {other:?}"),
+        };
         match outcome {
             Outcome::Next(response) => assert_eq!(
                 response,

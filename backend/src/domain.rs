@@ -196,8 +196,6 @@ pub struct OrderResources {
     effects: Arc<Mutex<EffectState>>,
 }
 
-impl ResourceRequirement for OrderResources {}
-
 impl OrderResources {
     pub fn new(store: Arc<dyn DecisionStore>) -> Self {
         Self {

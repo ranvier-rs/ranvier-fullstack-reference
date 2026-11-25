@@ -149,11 +149,11 @@ function indexPrefix(name) {
 
 const provenanceDir = path.resolve(argument(
   '--provenance',
-  path.join(repoRoot, '..', 'ranvier', 'target', 'release-provenance', 'm419-rq11-732d073'),
+  path.join(repoRoot, '..', 'ranvier', 'target', 'release-provenance', 'm426-c2fe43a-r2'),
 ));
 const outputDir = path.resolve(argument('--output', path.join(repoRoot, 'candidate-registry')));
-const candidateVersion = argument('--version', '0.51.0-m420.1');
-const capturedAt = argument('--captured-at', '2026-07-17T03:19:10+09:00');
+const candidateVersion = argument('--version', '0.52.0-m426.2');
+const capturedAt = argument('--captured-at', '2026-11-25T13:27:28+09:00');
 
 invariant(/^\d+\.\d+\.\d+-[0-9A-Za-z.-]+$/.test(candidateVersion), 'candidate version must be an explicit SemVer pre-release');
 invariant(existsSync(path.join(provenanceDir, 'provenance.json')), `missing provenance: ${provenanceDir}`);

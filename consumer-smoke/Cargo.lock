@@ -580,12 +580,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "matchit"
-version = "0.8.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2f926ade0c4e170215ae43342bf13b9310a437609c81f29f86c5df6657582ef9"
-
-[[package]]
 name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -742,9 +736,9 @@ dependencies = [
 
 [[package]]
 name = "ranvier-core"
-version = "0.51.0-m420.1"
+version = "0.52.0-m426.2"
 source = "sparse+http://127.0.0.1:43117/"
-checksum = "35b799ac3d152e06d3c880f11c87232d7f8ee1cf880b0602425d41a20875bb7d"
+checksum = "9c6a4da24acef0e09af3869d3f57218ad8f3df3489d6c23695552e35faa6d739"
 dependencies = [
  "ahash",
  "anyhow",
@@ -765,9 +759,9 @@ dependencies = [
 
 [[package]]
 name = "ranvier-guard"
-version = "0.51.0-m420.1"
+version = "0.52.0-m426.2"
 source = "sparse+http://127.0.0.1:43117/"
-checksum = "d3e8ecd8a4c94cce2f2e42e335ffaf445f3c4000cd3f38fd8f6434e181c1d128"
+checksum = "a5a0cf9ee36f958660a366301b76cd0ca1d6b73acd3e255ed11723a19933c7b4"
 dependencies = [
  "async-trait",
  "ranvier-core",
@@ -780,9 +774,9 @@ dependencies = [
 
 [[package]]
 name = "ranvier-http"
-version = "0.51.0-m420.1"
+version = "0.52.0-m426.2"
 source = "sparse+http://127.0.0.1:43117/"
-checksum = "e3ad4c3e58b20fc86c0c6f55f53a274ce457b4c2dfcabd29fa9ff2b1e7ded856"
+checksum = "84587bd3ed9e60329f8dc1e73aee2cbfcb7db12f9371cb41d4afb8174aea4824"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -795,7 +789,6 @@ dependencies = [
  "http-body-util",
  "hyper",
  "hyper-util",
- "matchit",
  "ranvier-core",
  "ranvier-guard",
  "ranvier-runtime",
@@ -828,9 +821,9 @@ dependencies = [
 
 [[package]]
 name = "ranvier-runtime"
-version = "0.51.0-m420.1"
+version = "0.52.0-m426.2"
 source = "sparse+http://127.0.0.1:43117/"
-checksum = "9e9e6fafee0b1e14775e76c20c746a256e876e44d683e2ca14865ef68c24b239"
+checksum = "8305c5acb09e3a183556effcc630f33f88fa66786dfb082d79e4ceff92eb3b71"
 dependencies = [
  "anyhow",
  "async-trait",

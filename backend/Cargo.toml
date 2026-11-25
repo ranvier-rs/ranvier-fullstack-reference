@@ -5,13 +5,13 @@ edition = "2024"
 rust-version = "1.93.0"
 
 [dependencies]
-# Exact M419-inclusive candidate packages. The committed local sparse registry
+# Exact M426 candidate packages (Ranvier 0.52 source). The committed local sparse registry
 # is the default source until a byte-equivalent public prerelease is approved.
-ranvier-core    = { version = "=0.51.0-m420.1", registry = "ranvier-m420" }
-ranvier-runtime = { version = "=0.51.0-m420.1", registry = "ranvier-m420" }
-ranvier-http    = { version = "=0.51.0-m420.1", registry = "ranvier-m420" }
-ranvier-macros  = { version = "=0.51.0-m420.1", registry = "ranvier-m420" }
-ranvier-guard   = { version = "=0.51.0-m420.1", registry = "ranvier-m420" }
+ranvier-core    = { version = "=0.52.0-m426.2", registry = "ranvier-m426" }
+ranvier-runtime = { version = "=0.52.0-m426.2", registry = "ranvier-m426" }
+ranvier-http    = { version = "=0.52.0-m426.2", registry = "ranvier-m426" }
+ranvier-macros  = { version = "=0.52.0-m426.2", registry = "ranvier-m426" }
+ranvier-guard   = { version = "=0.52.0-m426.2", registry = "ranvier-m426" }
 
 # Database
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio-rustls", "postgres", "derive"] }
