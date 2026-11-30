@@ -18,6 +18,7 @@ import {
   freshConsumerTempPathLabel,
   removeFreshConsumerRunRoot,
   writeFreshConsumerEvidence,
+  writeFreshConsumerFailure,
 } from './fresh-consumer-run-files.mjs';
 
 const sourceCommit = '732d0734a3f9e479932935f6022545fbca8a66f1';
@@ -142,6 +143,34 @@ test('run cleanup rejects paths without fresh-consumer ownership and containment
       () => freshConsumerTempPathLabel(path.resolve(tmpdir(), '..', 'outside-run')),
       /inside its temporary run root/,
     );
+  } finally {
+    rmSync(testRoot, { recursive: true, force: false });
+  }
+});
+
+test('a failed run keeps its diagnostics outside the run before cleanup (HIST-03)', () => {
+  const testRoot = mkdtempSync(path.join(tmpdir(), 'ranvier-m420-consumer-failure-diagnostics-test-'));
+  const evidenceRoot = path.join(testRoot, 'evidence');
+  const runRoot = createFreshConsumerRunRoot(testRoot);
+  try {
+    mkdirSync(path.join(runRoot, 'target'), { recursive: true });
+    writeFileSync(path.join(runRoot, 'target', 'huge.log'), 'build output that is not kept');
+    writeFileSync(path.join(runRoot, 'cargo-build.log'), `${'x'.repeat(20000)}\nerror[E0425]: cannot find value`);
+    const output = writeFreshConsumerFailure(evidenceRoot, sourceCommit, runRoot, new Error('cargo build failed'));
+    assert.match(output, /\.failed\.json$/);
+    assert.equal(
+      finishFreshConsumerRun(runRoot, { completed: false, keepFailed: false, tempRoot: testRoot }),
+      true,
+    );
+    assert.ok(!existsSync(runRoot), 'the run directory is removed');
+    const kept = JSON.parse(readFileSync(output, 'utf8'));
+    assert.equal(kept.status, 'FAIL');
+    assert.match(kept.error, /cargo build failed/);
+    const log = kept.files.find((entry) => entry.file === 'cargo-build.log');
+    assert.ok(log, 'the run log is kept');
+    assert.match(log.tail, /error\[E0425\]/);
+    assert.ok(log.tail.length <= 8192, 'only the tail is kept');
+    assert.ok(!kept.files.some((entry) => entry.file.startsWith('target/')), 'build targets are skipped');
   } finally {
     rmSync(testRoot, { recursive: true, force: false });
   }

@@ -15,6 +15,7 @@ import {
   assertFreshConsumerEvidenceOutsideRunRoot,
   createFreshConsumerRunRoot,
   finishFreshConsumerRun,
+  writeFreshConsumerFailure,
   freshConsumerRunId,
   freshConsumerTempPathLabel,
   writeFreshConsumerEvidence,
@@ -363,6 +364,7 @@ const hostBindings = [{
 if (runWindows) hostBindings.push({ host: '127.0.0.1', port: 43118 });
 await assertLocalTcpPortsAvailable(hostBindings);
 let completed = false;
+let failure;
 let registryServer;
 try {
   runRoot = createFreshConsumerRunRoot();
@@ -425,6 +427,9 @@ try {
   console.log(`[fresh-consumer] passed ${observations.map((entry) => entry.platform).join(', ')}`);
   console.log(`[fresh-consumer] evidence ${path.relative(repoRoot, output).replaceAll('\\', '/')}`);
   completed = true;
+} catch (error) {
+  failure = error;
+  throw error;
 } finally {
   if (registryServer) {
     registryServer.kill('SIGTERM');
@@ -436,7 +441,17 @@ try {
     } else if (keepFailedRun) {
       console.error(`[fresh-consumer] retained failed run directory ${runRoot}`);
     } else {
+      // HIST-03: keep the diagnostics outside the run before removing it; if
+      // they cannot be written, keep the run directory instead.
+      let diagnostics;
       try {
+        diagnostics = writeFreshConsumerFailure(evidenceRoot, registryManifest.source_commit, runRoot, failure);
+        console.error(`[fresh-consumer] failure diagnostics ${diagnostics}`);
+      } catch (diagnosticsError) {
+        console.error(`[fresh-consumer] failure diagnostics could not be written: ${diagnosticsError.message}`);
+      }
+      try {
+        if (!diagnostics) throw new Error('diagnostics were not preserved');
         finishFreshConsumerRun(runRoot, { completed, keepFailed: keepFailedRun });
       } catch (cleanupError) {
         console.error(`[fresh-consumer] failed-run cleanup failed: ${cleanupError.message}`);
