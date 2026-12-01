@@ -76,9 +76,9 @@ async fn s1_to_s8_preserve_the_frozen_control_contract() {
         (
             StatusCode::OK,
             AuthorizationEnvelope::Ok {
-                result: OrderAuthorizationResult::ManualReview { .. }
+                result: OrderAuthorizationResult::ManualReview { ref reason_codes, .. }
             }
-        )
+        ) if reason_codes == &["risk_review_required"]
     ));
 
     let s3 = post(&app, &request("s3", Fixture::PolicyRejected)).await;
@@ -87,9 +87,9 @@ async fn s1_to_s8_preserve_the_frozen_control_contract() {
         (
             StatusCode::OK,
             AuthorizationEnvelope::Ok {
-                result: OrderAuthorizationResult::Rejected { .. }
+                result: OrderAuthorizationResult::Rejected { ref reason_codes, .. }
             }
-        )
+        ) if reason_codes == &["policy_rejected"]
     ));
 
     let s4 = post(&app, &request("s4", Fixture::OutOfStock)).await;

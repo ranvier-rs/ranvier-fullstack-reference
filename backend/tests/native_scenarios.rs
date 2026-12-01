@@ -81,8 +81,8 @@ async fn s2_manual_review_has_no_external_side_effect() {
     assert!(matches!(
         body,
         AuthorizationEnvelope::Ok {
-            result: OrderAuthorizationResult::ManualReview { .. }
-        }
+            result: OrderAuthorizationResult::ManualReview { ref reason_codes, .. }
+        } if reason_codes == &["risk_review_required"]
     ));
     let evidence = resources.evidence().await.expect("evidence");
     assert!(evidence.side_effects.events.is_empty());
@@ -99,8 +99,8 @@ async fn s3_policy_rejection_has_no_external_side_effect() {
     assert!(matches!(
         body,
         AuthorizationEnvelope::Ok {
-            result: OrderAuthorizationResult::Rejected { .. }
-        }
+            result: OrderAuthorizationResult::Rejected { ref reason_codes, .. }
+        } if reason_codes == &["policy_rejected"]
     ));
     let evidence = resources.evidence().await.expect("evidence");
     assert!(evidence.side_effects.events.is_empty());
