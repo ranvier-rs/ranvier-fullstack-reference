@@ -65,7 +65,7 @@ impl Transition<(), serde_json::Value> for Health {
         Outcome::Next(serde_json::json!({
             "status": "ok",
             "service": "order-authorization-native",
-            "ranvier_candidate": "0.52.0-m426.2"
+            "ranvier_candidate": crate::http_contract::RANVIER_CANDIDATE
         }))
     }
 }

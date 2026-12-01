@@ -1,3 +1,7 @@
+/// The exact Ranvier candidate this backend pins (backend/Cargo.toml), reported
+/// by both adapters' health endpoints. A test keeps it equal to the manifest.
+pub const RANVIER_CANDIDATE: &str = "0.52.0-p5.1";
+
 use ranvier_core::prelude::{Bus, Outcome};
 use ranvier_runtime::ExecutionReport;
 use serde::{Deserialize, Serialize};
@@ -127,5 +131,23 @@ pub async fn execute_authorization(
             "unexpected_domain_control_flow",
             "domain workflow returned unsupported non-terminal control flow",
         ),
+    }
+}
+
+#[cfg(test)]
+mod candidate_identity_tests {
+    #[test]
+    fn reported_candidate_matches_the_pinned_dependency() {
+        let manifest = include_str!("../Cargo.toml");
+        let line = manifest
+            .lines()
+            .find(|line| line.trim_start().starts_with("ranvier-core"))
+            .expect("ranvier-core dependency");
+        let pinned = line
+            .split("version = \"=")
+            .nth(1)
+            .and_then(|rest| rest.split('"').next())
+            .expect("exact ranvier-core version");
+        assert_eq!(super::RANVIER_CANDIDATE, pinned);
     }
 }

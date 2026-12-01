@@ -62,7 +62,7 @@ async fn health() -> Json<serde_json::Value> {
     Json(serde_json::json!({
         "status": "ok",
         "service": "order-authorization-hybrid",
-        "ranvier_candidate": "0.52.0-m426.2"
+        "ranvier_candidate": crate::http_contract::RANVIER_CANDIDATE
     }))
 }
 
