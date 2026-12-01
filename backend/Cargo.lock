@@ -371,7 +371,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1149,9 +1149,9 @@ dependencies = [
 
 [[package]]
 name = "ranvier-core"
-version = "0.52.0-m426.2"
+version = "0.52.0-p5.1"
 source = "sparse+http://127.0.0.1:43117/"
-checksum = "9c6a4da24acef0e09af3869d3f57218ad8f3df3489d6c23695552e35faa6d739"
+checksum = "3c5d667f6107baa3161faa56c2359594b13d89f41eeaef9177166b5ee1925429"
 dependencies = [
  "ahash",
  "anyhow",
@@ -1195,9 +1195,9 @@ dependencies = [
 
 [[package]]
 name = "ranvier-guard"
-version = "0.52.0-m426.2"
+version = "0.52.0-p5.1"
 source = "sparse+http://127.0.0.1:43117/"
-checksum = "a5a0cf9ee36f958660a366301b76cd0ca1d6b73acd3e255ed11723a19933c7b4"
+checksum = "65de6948303f1cfbbd946241c3362c83c6ddf8de9dffdf0d531b25d0874176c1"
 dependencies = [
  "async-trait",
  "ranvier-core",
@@ -1210,9 +1210,9 @@ dependencies = [
 
 [[package]]
 name = "ranvier-http"
-version = "0.52.0-m426.2"
+version = "0.52.0-p5.1"
 source = "sparse+http://127.0.0.1:43117/"
-checksum = "84587bd3ed9e60329f8dc1e73aee2cbfcb7db12f9371cb41d4afb8174aea4824"
+checksum = "adaa58c8945900881897fc6f6b36707fb964300612b50b753605f65d8af74577"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -1242,9 +1242,9 @@ dependencies = [
 
 [[package]]
 name = "ranvier-macros"
-version = "0.52.0-m426.2"
+version = "0.52.0-p5.1"
 source = "sparse+http://127.0.0.1:43117/"
-checksum = "53db41eec85bb95f841a89c93530dfa515367454dbf4c3262b2c45ffc6d31b15"
+checksum = "d640c626df8c78f79c4ca75967d69cbc9e845698c08c3e61539e06647c14466e"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -1254,9 +1254,9 @@ dependencies = [
 
 [[package]]
 name = "ranvier-runtime"
-version = "0.52.0-m426.2"
+version = "0.52.0-p5.1"
 source = "sparse+http://127.0.0.1:43117/"
-checksum = "8305c5acb09e3a183556effcc630f33f88fa66786dfb082d79e4ceff92eb3b71"
+checksum = "31f89842434c48b18255c36d734ec69512d2a16d8c338cbdcf4fecf3c5848c5a"
 dependencies = [
  "anyhow",
  "async-trait",

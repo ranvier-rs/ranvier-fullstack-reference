@@ -1,13 +1,15 @@
-# M426 Candidate Registry
+# Candidate Registry
 
 This repository carries a deterministic, local Cargo registry for the
 maintainer-owned fresh-consumer gate. It exposes the twelve package
-artifacts from Ranvier `c2fe43a` (0.52.0 source) as the explicit prerelease
-`0.52.0-m426.2` without publishing an irreversible crates.io version. The
-registry name in `.cargo/config.toml` is `ranvier-m426`.
+artifacts of the P5 release candidate, Ranvier `6a31383` (0.52.0), as the
+explicit prerelease `0.52.0-p5.1` without publishing an irreversible crates.io
+version. The registry name in `.cargo/config.toml` is `ranvier-m426` (kept
+from M426). The gate scripts read the candidate version from `MANIFEST.json`.
 
-The registry replaced the M420 candidate (`0.51.0-m420.1` from Ranvier
-`732d073`) in M426 U7; the M420 artifacts remain in this repository's history.
+It replaced `0.52.0-m426.2` (Ranvier `c2fe43a`, M426 U7) on 2026-12-01, which
+had replaced the M420 candidate `0.51.0-m420.1` (Ranvier `732d073`); both remain
+in this repository's history.
 Internal names such as the `ranvier-m420-consumer-smoke` package, temporary
 directory prefixes and the `M420_SMOKE_BIND` variable are kept as they were.
 
@@ -48,7 +50,8 @@ To inspect the registry manually, start
 `node scripts/serve-candidate-registry.mjs` and use the exact dependencies in
 `consumer-smoke/Cargo.toml`. To regenerate it, first create the clean Ranvier
 release-provenance bundle (`release_provenance.mjs`, output
-`ranvier/target/release-provenance/m426-c2fe43a-r2`), then run:
+`ranvier/target/release-provenance/p5-6a31383`, or pass `--provenance <dir>`),
+then run:
 
 ```text
 node scripts/build-candidate-registry.mjs

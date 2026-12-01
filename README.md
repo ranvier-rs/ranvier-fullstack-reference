@@ -1,8 +1,9 @@
 # Ranvier Fullstack Order-Authorization Reference
 
 This repository demonstrates the M420 canonical business workflow using the
-exact Ranvier `0.52.0-m426.2` local candidate (Ranvier 0.52 source; the earlier
-`0.51.0-m420.1` candidate is in this repository's history). The native adapter lets Ranvier
+exact Ranvier `0.52.0-p5.1` local candidate (the P5 release candidate, Ranvier
+`6a31383`; the earlier `0.52.0-m426.2` and `0.51.0-m420.1` candidates are in
+this repository's history). The native adapter lets Ranvier
 HTTP own routing and managed lifecycle. The hybrid adapter uses exact Axum
 `0.8.9` and Tower `0.5.3` for routing, bounded middleware, and lifecycle. Both
 delegate to one application-owned Axon for validation, policy, idempotency,

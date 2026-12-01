@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.0",
-  "id": "33c4e8f9-c24c-4da6-b83f-a95b1c1d3b2b",
+  "schema_version": "2.0",
+  "id": "4191e96f-dcd4-44d4-a970-8e370cc1d2d4",
   "name": "order-authorization",
-  "generated_at": "2026-07-16T21:12:55.665373400Z",
+  "generated_at": "2026-12-01T03:59:58.931985774Z",
   "nodes": [
     {
-      "id": "bbce6683-af1a-4349-97a0-e70aa6861837",
+      "id": "722e2486-3436-4231-bcda-793412865988",
       "kind": "Ingress",
       "label": "order-authorization",
       "input_type": "void",
@@ -18,13 +18,13 @@
         "inputs": [],
         "outputs": []
       },
-      "source_location": {
-        "file": "src\\domain.rs",
-        "line": 1030
+      "attachment_source": {
+        "file": "src/domain.rs",
+        "line": 1028
       }
     },
     {
-      "id": "b76b7951-c0a1-4c5b-af29-0ccd1423e83a",
+      "id": "db460191-fa2a-4e64-8478-37fad42336fd",
       "kind": "Atom",
       "label": "ValidateRequest",
       "description": "Validate the adapter-neutral order contract before side effects",
@@ -38,9 +38,9 @@
         "inputs": [],
         "outputs": []
       },
-      "source_location": {
-        "file": "src\\domain.rs",
-        "line": 1036
+      "attachment_source": {
+        "file": "src/domain.rs",
+        "line": 1034
       },
       "position": {
         "x": 0.0,
@@ -125,7 +125,7 @@
       }
     },
     {
-      "id": "05c50a63-2c98-42da-adb6-5bc739302e48",
+      "id": "3ea4a564-36dd-493c-8930-d0aa7febbc5b",
       "kind": "Atom",
       "label": "ResolveIdempotency",
       "description": "Return matching durable decisions and reject conflicting key reuse",
@@ -139,9 +139,9 @@
         "inputs": [],
         "outputs": []
       },
-      "source_location": {
-        "file": "src\\domain.rs",
-        "line": 1037
+      "attachment_source": {
+        "file": "src/domain.rs",
+        "line": 1035
       },
       "position": {
         "x": 240.0,
@@ -345,7 +345,7 @@
       }
     },
     {
-      "id": "5533c66a-b838-40a1-bd63-2dd660e47d8d",
+      "id": "1a8db574-93d1-4ea4-8fe7-a96070e7105c",
       "kind": "Atom",
       "label": "ScreenPolicy",
       "description": "Resolve deterministic business policy before external side effects",
@@ -359,9 +359,9 @@
         "inputs": [],
         "outputs": []
       },
-      "source_location": {
-        "file": "src\\domain.rs",
-        "line": 1038
+      "attachment_source": {
+        "file": "src/domain.rs",
+        "line": 1036
       },
       "position": {
         "x": 480.0,
@@ -565,7 +565,7 @@
       }
     },
     {
-      "id": "08759203-6c35-4feb-81af-8ac659a99b37",
+      "id": "bdb394bf-f2a8-4b0e-8c8e-3d9ab6a56b34",
       "kind": "Atom",
       "label": "ReserveInventory",
       "description": "Create one idempotent inventory reservation for eligible orders",
@@ -579,9 +579,9 @@
         "inputs": [],
         "outputs": []
       },
-      "source_location": {
-        "file": "src\\domain.rs",
-        "line": 1039
+      "attachment_source": {
+        "file": "src/domain.rs",
+        "line": 1037
       },
       "position": {
         "x": 720.0,
@@ -785,7 +785,7 @@
       }
     },
     {
-      "id": "d9b240b1-18e2-454d-a47d-8e55d145c133",
+      "id": "c000cbb5-fb45-433b-aaf7-eb5da4389fd2",
       "kind": "Atom",
       "label": "AuthorizePayment",
       "description": "Authorize payment or release inventory on a definite payment failure",
@@ -799,9 +799,9 @@
         "inputs": [],
         "outputs": []
       },
-      "source_location": {
-        "file": "src\\domain.rs",
-        "line": 1040
+      "attachment_source": {
+        "file": "src/domain.rs",
+        "line": 1038
       },
       "position": {
         "x": 960.0,
@@ -1005,7 +1005,7 @@
       }
     },
     {
-      "id": "80fd6ba6-285f-4b2e-ad6f-115b387eed0e",
+      "id": "6068cfc4-4c40-4711-8772-b7a2b50d06cf",
       "kind": "Atom",
       "label": "RecordDecision",
       "description": "Atomically persist the decision and redacted audit; reconcile unknown commit outcomes",
@@ -1019,9 +1019,9 @@
         "inputs": [],
         "outputs": []
       },
-      "source_location": {
-        "file": "src\\domain.rs",
-        "line": 1041
+      "attachment_source": {
+        "file": "src/domain.rs",
+        "line": 1039
       },
       "position": {
         "x": 1200.0,
@@ -1225,7 +1225,7 @@
       }
     },
     {
-      "id": "35281563-4c25-40e0-8df6-370d0326d9df",
+      "id": "6e27e355-edb5-4bf6-bd7d-40a0ce99ea20",
       "kind": "Atom",
       "label": "CompleteAuthorization",
       "description": "Return a terminal result only after the durable decision boundary",
@@ -1239,9 +1239,9 @@
         "inputs": [],
         "outputs": []
       },
-      "source_location": {
-        "file": "src\\domain.rs",
-        "line": 1042
+      "attachment_source": {
+        "file": "src/domain.rs",
+        "line": 1040
       },
       "position": {
         "x": 1440.0,
@@ -1447,44 +1447,44 @@
   ],
   "edges": [
     {
-      "from": "bbce6683-af1a-4349-97a0-e70aa6861837",
-      "to": "b76b7951-c0a1-4c5b-af29-0ccd1423e83a",
+      "from": "722e2486-3436-4231-bcda-793412865988",
+      "to": "db460191-fa2a-4e64-8478-37fad42336fd",
       "kind": "Linear",
       "label": "Next"
     },
     {
-      "from": "b76b7951-c0a1-4c5b-af29-0ccd1423e83a",
-      "to": "05c50a63-2c98-42da-adb6-5bc739302e48",
+      "from": "db460191-fa2a-4e64-8478-37fad42336fd",
+      "to": "3ea4a564-36dd-493c-8930-d0aa7febbc5b",
       "kind": "Linear",
       "label": "Next"
     },
     {
-      "from": "05c50a63-2c98-42da-adb6-5bc739302e48",
-      "to": "5533c66a-b838-40a1-bd63-2dd660e47d8d",
+      "from": "3ea4a564-36dd-493c-8930-d0aa7febbc5b",
+      "to": "1a8db574-93d1-4ea4-8fe7-a96070e7105c",
       "kind": "Linear",
       "label": "Next"
     },
     {
-      "from": "5533c66a-b838-40a1-bd63-2dd660e47d8d",
-      "to": "08759203-6c35-4feb-81af-8ac659a99b37",
+      "from": "1a8db574-93d1-4ea4-8fe7-a96070e7105c",
+      "to": "bdb394bf-f2a8-4b0e-8c8e-3d9ab6a56b34",
       "kind": "Linear",
       "label": "Next"
     },
     {
-      "from": "08759203-6c35-4feb-81af-8ac659a99b37",
-      "to": "d9b240b1-18e2-454d-a47d-8e55d145c133",
+      "from": "bdb394bf-f2a8-4b0e-8c8e-3d9ab6a56b34",
+      "to": "c000cbb5-fb45-433b-aaf7-eb5da4389fd2",
       "kind": "Linear",
       "label": "Next"
     },
     {
-      "from": "d9b240b1-18e2-454d-a47d-8e55d145c133",
-      "to": "80fd6ba6-285f-4b2e-ad6f-115b387eed0e",
+      "from": "c000cbb5-fb45-433b-aaf7-eb5da4389fd2",
+      "to": "6068cfc4-4c40-4711-8772-b7a2b50d06cf",
       "kind": "Linear",
       "label": "Next"
     },
     {
-      "from": "80fd6ba6-285f-4b2e-ad6f-115b387eed0e",
-      "to": "35281563-4c25-40e0-8df6-370d0326d9df",
+      "from": "6068cfc4-4c40-4711-8772-b7a2b50d06cf",
+      "to": "6e27e355-edb5-4bf6-bd7d-40a0ce99ea20",
       "kind": "Linear",
       "label": "Next"
     }

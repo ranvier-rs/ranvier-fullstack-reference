@@ -61,8 +61,9 @@ try {
     .map((pkg) => ({ name: pkg.name, version: pkg.version, source: pkg.source }))
     .sort((left, right) => left.name.localeCompare(right.name));
   invariant(packages.length >= 5, 'clone metadata has an incomplete Ranvier package closure');
+  const cloneManifest = JSON.parse(readFileSync(path.join(clone, 'candidate-registry', 'MANIFEST.json'), 'utf8'));
   for (const pkg of packages) {
-    invariant(pkg.version === '0.52.0-m426.2', `${pkg.name} resolved ${pkg.version}`);
+    invariant(pkg.version === cloneManifest.candidate_version, `${pkg.name} resolved ${pkg.version}`);
     invariant(pkg.source.startsWith('sparse+'), `${pkg.name} is not a sparse-registry dependency`);
   }
   const commit = run('git', ['rev-parse', 'HEAD'], clone).stdout;

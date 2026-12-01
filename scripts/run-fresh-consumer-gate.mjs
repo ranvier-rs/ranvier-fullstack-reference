@@ -132,7 +132,8 @@ function verifyMetadata(raw) {
     .sort((left, right) => left.name.localeCompare(right.name));
   invariant(ranvier.length >= 4, 'consumer metadata did not resolve the expected Ranvier package closure');
   for (const pkg of ranvier) {
-    invariant(pkg.version === '0.52.0-m426.2', `${pkg.name} resolved unexpected version ${pkg.version}`);
+    // The candidate version comes from the committed registry manifest.
+    invariant(pkg.version === registryManifest.candidate_version, `${pkg.name} resolved unexpected version ${pkg.version}`);
     invariant(
       pkg.source?.startsWith('registry+') || pkg.source?.startsWith('sparse+'),
       `${pkg.name} did not resolve from a registry`,

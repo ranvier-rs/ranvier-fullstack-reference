@@ -1,107 +1,107 @@
 {
   "schema_version": "1.0.0",
   "claim_level": "maintainer-local-versioned-prerelease-registry",
-  "captured_at": "2026-11-25T13:27:28+09:00",
-  "source_commit": "c2fe43abf49a53d04b0545be7ad9e6be8c5344ef",
+  "captured_at": "2026-12-01T13:00:00+09:00",
+  "source_commit": "6a313830fd0a91dfa65303e04e8db21d4973cd94",
   "source_version": "0.52.0",
-  "candidate_version": "0.52.0-m426.2",
+  "candidate_version": "0.52.0-p5.1",
   "package_count": 12,
   "packages": [
     {
       "package": "ranvier",
-      "version": "0.52.0-m426.2",
-      "bytes": 34792,
-      "sha256": "c6d2e32645bc8d820178ecb1a45ae54089fa46514ada142bcee9d34396a69de9",
+      "version": "0.52.0-p5.1",
+      "bytes": 34701,
+      "sha256": "fcb42baa7983e5121bded9a8bd50420e0de8e24da659d10a54c61730464e6f29",
       "source_artifact": "ranvier-0.52.0.crate",
-      "source_sha256": "04ceb06039a5fb0100f677cec46e165d8fa079d696c965d52e663e9c20c207f7"
+      "source_sha256": "4b627bba5db01e644fe32a1aa5dc040a4343cc0a000ff19c4cbecd077ce00732"
     },
     {
       "package": "ranvier-audit",
-      "version": "0.52.0-m426.2",
-      "bytes": 34903,
-      "sha256": "2732d629be40ade7721087e3c41036606f58e849125e929e1ec6c7624bcf86fa",
+      "version": "0.52.0-p5.1",
+      "bytes": 35350,
+      "sha256": "c669c23a58a6bc1e3b8c2c15648abf1c343b1344d500837d8963438187df6c91",
       "source_artifact": "ranvier-audit-0.52.0.crate",
-      "source_sha256": "65851f4b0fcf60ce59dfaabd938a7dc9547c25a36162afc167606ad3653fd21d"
+      "source_sha256": "22b21cb47b7d6116a2b6c6637370f16a38bfeab85c7cc92eb4ed694f08aceee5"
     },
     {
       "package": "ranvier-compliance",
-      "version": "0.52.0-m426.2",
-      "bytes": 10448,
-      "sha256": "0d77e2ecec38105c9d766ba6766ec68a3d278d80675173a8fad0934555d4ee82",
+      "version": "0.52.0-p5.1",
+      "bytes": 10491,
+      "sha256": "959fcedf8cfef8d778d6040c2d54a443592e067a5e108ad77fb3f272375a32ac",
       "source_artifact": "ranvier-compliance-0.52.0.crate",
-      "source_sha256": "2bd42f0fb38b8db71243594a3386a8d92d28e9db250e54ecbc4b64d53d208bae"
+      "source_sha256": "0ab8924bb4bd3d6c48a2d3214320d8cc4922c3975250ec865dbf352ec2aa232f"
     },
     {
       "package": "ranvier-core",
-      "version": "0.52.0-m426.2",
-      "bytes": 71248,
-      "sha256": "9c6a4da24acef0e09af3869d3f57218ad8f3df3489d6c23695552e35faa6d739",
+      "version": "0.52.0-p5.1",
+      "bytes": 81086,
+      "sha256": "3c5d667f6107baa3161faa56c2359594b13d89f41eeaef9177166b5ee1925429",
       "source_artifact": "ranvier-core-0.52.0.crate",
-      "source_sha256": "ea9751ddcf3fa5a5ccf68dd8afb0450a7b5d081c7303039d0d1a14cac646803d"
+      "source_sha256": "e5b76652d54debd7e33273075ef9a233b45d5f1674809ada26b6fa4e726b7dac"
     },
     {
       "package": "ranvier-guard",
-      "version": "0.52.0-m426.2",
-      "bytes": 36799,
-      "sha256": "a5a0cf9ee36f958660a366301b76cd0ca1d6b73acd3e255ed11723a19933c7b4",
+      "version": "0.52.0-p5.1",
+      "bytes": 36876,
+      "sha256": "65de6948303f1cfbbd946241c3362c83c6ddf8de9dffdf0d531b25d0874176c1",
       "source_artifact": "ranvier-guard-0.52.0.crate",
-      "source_sha256": "a0450a145c0bc247f611ae7ff8a1692ef0d5452399519c44d70900bbf337c8b0"
+      "source_sha256": "9da7b5236490df0b89afa8d8fac12af1eaac009d2f4557ac039d3f9a1f8e5501"
     },
     {
       "package": "ranvier-http",
-      "version": "0.52.0-m426.2",
-      "bytes": 132796,
-      "sha256": "84587bd3ed9e60329f8dc1e73aee2cbfcb7db12f9371cb41d4afb8174aea4824",
+      "version": "0.52.0-p5.1",
+      "bytes": 133055,
+      "sha256": "adaa58c8945900881897fc6f6b36707fb964300612b50b753605f65d8af74577",
       "source_artifact": "ranvier-http-0.52.0.crate",
-      "source_sha256": "989a0e4c4e5f9df3a8e6dd2018792c5c8c818e4fd6f660385b3be78d4bae48ad"
+      "source_sha256": "8009c5a3963e6c0fbe6eb079e4a8b5eee4648122310161bce52b545a17cb623a"
     },
     {
       "package": "ranvier-inspector",
-      "version": "0.52.0-m426.2",
-      "bytes": 86240,
-      "sha256": "4a2cde805d54c4b134af770d87dd382f6dfa4016096fc19f65ebe2884f03cdd5",
+      "version": "0.52.0-p5.1",
+      "bytes": 92539,
+      "sha256": "6631f6ff9312cf82f790539d822cf2248239e39520226517483ff31836bc13fb",
       "source_artifact": "ranvier-inspector-0.52.0.crate",
-      "source_sha256": "b01d2f02da38e5a83cb2dfc0135e651fbb9f2a675e9ab06f74bb5c74f2f02227"
+      "source_sha256": "aa7eedfd338915a94c96e04410e3e3a3e89fcf3a96f82ebbcbdf66c1e7e04655"
     },
     {
       "package": "ranvier-macros",
-      "version": "0.52.0-m426.2",
-      "bytes": 28814,
-      "sha256": "53db41eec85bb95f841a89c93530dfa515367454dbf4c3262b2c45ffc6d31b15",
+      "version": "0.52.0-p5.1",
+      "bytes": 30339,
+      "sha256": "d640c626df8c78f79c4ca75967d69cbc9e845698c08c3e61539e06647c14466e",
       "source_artifact": "ranvier-macros-0.52.0.crate",
-      "source_sha256": "b697af0b432d4b7e859e1440e565e5083f7dba7eedefb000029ca6518d07cb4a"
+      "source_sha256": "2bcb87da06166d74c437aebdb4cb20af201560780dbc6219dc517671b6c397b0"
     },
     {
       "package": "ranvier-openapi",
-      "version": "0.52.0-m426.2",
-      "bytes": 19285,
-      "sha256": "fb856acf5b41338e659e2964095083e673d096cefe8bdf8f1ea28bb5bfb02ec4",
+      "version": "0.52.0-p5.1",
+      "bytes": 19347,
+      "sha256": "689da8d89feac5cc1607e0f11d2849097a21d73d172f1ff0ac830b35696fc9c7",
       "source_artifact": "ranvier-openapi-0.52.0.crate",
-      "source_sha256": "4d0788726ac5e24e972b78d22c2ba337367db5d323439b9a13f68b2e43e4831d"
+      "source_sha256": "c4f0112cdca06a5cac76fdfa2205d6a53b035a63eaab13b495a65b90f78c6ad9"
     },
     {
       "package": "ranvier-runtime",
-      "version": "0.52.0-m426.2",
-      "bytes": 332160,
-      "sha256": "8305c5acb09e3a183556effcc630f33f88fa66786dfb082d79e4ceff92eb3b71",
+      "version": "0.52.0-p5.1",
+      "bytes": 337422,
+      "sha256": "31f89842434c48b18255c36d734ec69512d2a16d8c338cbdcf4fecf3c5848c5a",
       "source_artifact": "ranvier-runtime-0.52.0.crate",
-      "source_sha256": "0dc60d315ef9fcf253a44c4c0cc3989f2b6856a2d99fb27f670cbbf0e36d62e3"
+      "source_sha256": "eb67aaf47d474f5f7c2989ba9da6435be6d9232e553da86d9ac8b3c1ce133fe8"
     },
     {
       "package": "ranvier-std",
-      "version": "0.52.0-m426.2",
-      "bytes": 13757,
-      "sha256": "b2e0cdbfba55290b67846002a88d074f94e54de56bb2e4c2dc46646014642750",
+      "version": "0.52.0-p5.1",
+      "bytes": 13871,
+      "sha256": "6118b31bb77463f500fa07517d59b5405b866717f2ca26ccd4e795cef51f9032",
       "source_artifact": "ranvier-std-0.52.0.crate",
-      "source_sha256": "9f045dde892efb872fc1271d160fde25e7625957e3875f6f96c45e4e515aa054"
+      "source_sha256": "91503569b398dd8541594e5ce1b46e849d8977c446c97253de62b82547ee9ae0"
     },
     {
       "package": "ranvier-test",
-      "version": "0.52.0-m426.2",
-      "bytes": 10336,
-      "sha256": "14113ab4d20c5fcfe2471b1af17899a5b8141fb0d7fd60ec8a533f494a763f83",
+      "version": "0.52.0-p5.1",
+      "bytes": 10285,
+      "sha256": "37e3a65952c1a9175919936395ece76471815fbda2471e2f0ebb53fa6c7ed61f",
       "source_artifact": "ranvier-test-0.52.0.crate",
-      "source_sha256": "8577095164597a9cd69939733a2b3525bdd7f73e5b58232af1d32f5a8bc8f517"
+      "source_sha256": "c231df036fb024d26e961a4e8ca4f24b32acf3c1eccd4824c9af93d4a9a2d7c8"
     }
   ],
   "exclusions": [
