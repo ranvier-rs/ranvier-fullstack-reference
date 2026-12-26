@@ -229,3 +229,9 @@ evidence/              recorded Schematics, live scenarios, and parity results
 ```
 
 Candidate history and provenance: [CANDIDATE_REGISTRY.md](CANDIDATE_REGISTRY.md).
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.
+The Ranvier crates in `candidate-registry/` are under the same terms. Other dependencies are downloaded at build time
+and keep their own licenses.

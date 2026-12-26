@@ -3,6 +3,7 @@ name = "ranvier-fullstack-backend"
 version = "0.51.0"
 edition = "2024"
 rust-version = "1.93.0"
+license = "MIT OR Apache-2.0"
 
 [dependencies]
 # Exact M426 candidate packages (Ranvier 0.52 source). The committed local sparse registry
