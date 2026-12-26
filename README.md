@@ -1,22 +1,25 @@
 # Ranvier Fullstack Order-Authorization Reference
 
-This repository demonstrates the M420 canonical business workflow using the
-exact Ranvier `0.52.0-p5.1` local candidate (the P5 release candidate, Ranvier
-`6a31383`; the earlier `0.52.0-m426.2` and `0.51.0-m420.1` candidates are in
-this repository's history). The native adapter lets Ranvier
-HTTP own routing and managed lifecycle. The hybrid adapter uses exact Axum
-`0.8.9` and Tower `0.5.3` for routing, bounded middleware, and lifecycle. Both
-delegate to one application-owned Axon for validation, policy, idempotency,
+A full-stack reference application for [Ranvier](https://github.com/ranvier-rs/ranvier), a Rust library for typed,
+journaled business workflows. It authorizes orders, with one workflow behind two HTTP adapters:
+
+- **native**: Ranvier HTTP owns routing and the managed lifecycle;
+- **hybrid**: Axum `0.8.9` and Tower `0.5.3` own routing, bounded middleware, and lifecycle.
+
+Both delegate to one application-owned Axon for validation, policy, idempotency,
 inventory/payment effects, compensation, and durable decision/audit behavior.
 
-This remains maintainer-owned dogfood. It is not crates.io publication or an
-independently owned adoption result.
+> **Pinned to a Ranvier 0.52 prerelease.** The code uses the local candidate `0.52.0-p5.1`, not the crates.io
+> release, and later versions differ: Ranvier 0.56, for example, moved `ranvier-guard` into `ranvier_http::guard`.
+> For the current API start from the [Quickstart](https://ranvier.studio/docs/quickstart).
+
+The Ranvier maintainers own and run this repository. It is not evidence of
+independent adoption.
 
 ## Why This Workflow
 
-Notes CRUD has been removed because plain handlers are the better default for
-simple CRUD. Order authorization has a concrete reason to use a typed decision
-workflow:
+Plain HTTP handlers are the better default for simple CRUD. Order authorization
+has a concrete reason to use a typed decision workflow:
 
 ```text
 ValidateRequest
@@ -54,7 +57,8 @@ compensation is prohibited.
 
 ## Verify
 
-Prerequisites are Node 24 and Rust 1.95 (the crate MSRV remains Rust 1.93).
+Prerequisites are Node 24 and Rust 1.95, the toolchain of the container image
+(the crate declares Rust 1.93 as its minimum).
 
 ```bash
 node scripts/candidate-cargo.mjs check --manifest-path backend/Cargo.toml --locked
@@ -73,6 +77,9 @@ response and complete redacted evidence snapshot against native behavior,
 verify a stable malformed-JSON fault, and exercise bounded Axum shutdown.
 
 ## Run
+
+This needs Docker or Podman with Compose. It starts PostgreSQL, the native
+backend, and the frontend:
 
 ```bash
 pwsh scripts/deploy-local.ps1
@@ -97,10 +104,11 @@ curl -sS http://localhost:8080/api/order-authorizations \
 ```
 
 Run the Axum/Tower hybrid against the same production policy and PostgreSQL
-contract (use a different port if native is already running):
+contract (use a different port if native is already running). It needs a running
+PostgreSQL; the URL below is the local-only database that `deploy-local` starts:
 
 ```bash
-export DATABASE_URL='postgres://ranvier:secret@127.0.0.1:5432/ranvier'
+export DATABASE_URL='postgres://ranvier:ranvierpass@127.0.0.1:5432/ranvier_db'
 export RANVIER_SERVER_PORT=3001
 node scripts/candidate-cargo.mjs run --manifest-path backend/Cargo.toml --locked --bin hybrid
 ```
@@ -133,7 +141,7 @@ The evidence response never contains raw payment data, credentials, email, or
 access tokens. The request's `payment_reference` is explicitly non-secret and
 is used only to compute the request digest; it is not persisted in evidence.
 
-## M429-RQ2 S1 Load Runner
+## S1 Load Runner
 
 `scripts/measure-order-authorizations.mjs` captures bounded S1 request latency,
 HTTP outcomes, and Linux process memory using Node.js 24 with no added packages.
@@ -153,38 +161,48 @@ node scripts/measure-order-authorizations.mjs \
   --output-dir evidence/benchmark-comparison
 ```
 
-The runner accepts concurrency 1–256, warmup 0–3600 seconds, measurement
-duration 1–3600 seconds, and request timeout 1–120000 ms. All required values
-are checked before it creates a run directory or sends traffic. Use a fresh,
-unique `--run-id`; an existing output directory is never overwritten. The
-command's `1234` is an example only; replace it with the measured server's
-verified Linux PID before running. The
-runner requires Linux `/proc` and samples `VmRSS` and `VmHWM` at one-second
-intervals. It also checks `/proc/<pid>/stat` so a reused PID cannot silently
-switch the sampled process. Missing or invalid RSS samples, server exit, PID
-identity change, HTTP errors, timeouts, and malformed S1 responses invalidate
-the run.
+Replace the example PID `1234` with the verified Linux PID of the measured server.
 
-Each run writes `summary.json`, request `samples.jsonl.gz`, and
-`rss-samples.jsonl.gz` below `<output-dir>/<run-id>/`; the summary schema is
-version `1.1.0`. Request JSONL rows retain
-warmup/measurement phase, request ID, monotonic latency, HTTP status, S1
-outcome, and a bounded error kind; response bodies and request payloads are
-not copied. RSS JSONL rows retain elapsed time, `VmRSS`, `VmHWM`, the observed
-process start time when available, and a final-sample marker. Warmup request
-rows remain available for diagnosis but are excluded from measurement counts,
-latency percentiles, and throughput. The reported sampled `VmRSS` peak is a
-one-second observation, not a guarantee that no higher transient value
-occurred. Linux `VmHWM` is process-lifetime high-water memory, so the report
-includes its value at the first sample, final value, and increase during this
-run. Backpressure on either compressed sample stream marks the capture
-invalid; the summary records request and RSS writer counters separately.
+**Input**
+
+- Concurrency 1–256, warmup 0–3600 seconds, measurement duration 1–3600 seconds,
+  request timeout 1–120000 ms. All required values are checked before the runner
+  creates a run directory or sends traffic.
+- Use a fresh, unique `--run-id`; an existing output directory is never overwritten.
+
+**Sampling**
+
+- The runner requires Linux `/proc` and samples `VmRSS` and `VmHWM` every second.
+- It also checks `/proc/<pid>/stat`, so a reused PID cannot silently switch the
+  sampled process.
+- Missing or invalid RSS samples, server exit, PID identity change, HTTP errors,
+  timeouts, and malformed S1 responses invalidate the run. So does backpressure
+  on either compressed sample stream.
+
+**Output**, below `<output-dir>/<run-id>/`
+
+- `summary.json` (schema version `1.1.0`): results, with separate request and RSS
+  writer counters.
+- `samples.jsonl.gz`: one row per request with its warmup/measurement phase,
+  request ID, monotonic latency, HTTP status, S1 outcome, and a bounded error
+  kind. Response bodies and request payloads are not copied. Warmup rows stay
+  available for diagnosis but are excluded from measurement counts, latency
+  percentiles, and throughput.
+- `rss-samples.jsonl.gz`: elapsed time, `VmRSS`, `VmHWM`, the observed process
+  start time when available, and a final-sample marker.
+
+**Reading the memory values**
+
+- The sampled `VmRSS` peak is a one-second observation; a higher transient value
+  may have occurred.
+- `VmHWM` is the high-water mark of the process lifetime, so the report has its
+  value at the first sample, its final value, and the increase during this run.
 
 A runner `PASS` means its captured S1 requests succeeded and RSS collection
 completed. `comparison_eligibility` intentionally remains `NOT_ASSESSED`: this
 command does not run the S1–S8 correctness preflight, prove the database is a
 fresh isolated disposable instance, approve resource/time budget, or establish
-parity across adapter environments. Run it only after those M429-RQ2 gates are
+parity across adapter environments. Run it only after those points are
 reviewed; a successful runner result alone is not a baseline, comparison, or
 product performance claim. The offline mock-server tests are run with:
 
@@ -203,5 +221,11 @@ backend/src/hybrid.rs  Axum/Tower routes, middleware, and bounded lifecycle
 backend/tests/         native scenarios, operations, and exact adapter parity
 frontend/              static scenario runner plus isolated Nginx build context
 docker/                pinned backend and compose runtime topology
-candidate-registry/    exact M426 prerelease candidate artifacts (Ranvier 0.52 source)
+candidate-registry/    local sparse registry with the Ranvier 0.52.0-p5.1 prerelease crates
+consumer-smoke/        minimal consumer project for the candidate registry
+plain-axum-control/    the same public contract in plain Axum, without Ranvier
+scripts/               run, verification, comparison, and load scripts
+evidence/              recorded Schematics, live scenarios, and parity results
 ```
+
+Candidate history and provenance: [CANDIDATE_REGISTRY.md](CANDIDATE_REGISTRY.md).
