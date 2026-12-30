@@ -1,5 +1,9 @@
 # Ranvier Fullstack Order-Authorization Reference
 
+> **Archived.** Ranvier was rewritten for 0.60, and this repository is no longer developed.
+> The reference application now lives in [`examples/reference` of `ranvier-rs/ranvier`](https://github.com/ranvier-rs/ranvier/tree/main/examples/reference).
+> What follows describes this older one.
+
 A full-stack reference application for [Ranvier](https://github.com/ranvier-rs/ranvier), a Rust library for typed,
 journaled business workflows. It authorizes orders, with one workflow behind two HTTP adapters:
 
